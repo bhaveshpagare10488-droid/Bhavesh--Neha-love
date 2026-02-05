@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valentine 💘</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(135deg, #ff4d6d, #ff8fa3);
+        text-align: center;
+        color: white;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: fixed;
+        bottom: -10px;
+        font-size: 24px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+        from {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-110vh);
+            opacity: 0;
+        }
+    }
+
+    .container {
+        position: relative;
+        top: 20vh;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2rem;
+        font-weight: 900;
+        margin-bottom: 40px;
+        text-shadow: 2px 2px 8px #000;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        position: relative;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+    }
+
+    #yesBtn {
+        background-color: #2ecc71;
+        color: white;
+    }
+
+    #noBtn {
+        background-color: #e74c3c;
+        color: white;
+        position: absolute;
+    }
+
+    /* After YES */
+    #celebration {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: black;
+        color: #fff;
+        z-index: 10;
+        overflow: hidden;
+    }
+
+    #celebration h2 {
+        margin-top: 40px;
+        font-size: 2.2rem;
+        font-weight: 900;
+        color: #ff4dff;
+        text-shadow: 3px 3px 10px #ff0080;
+    }
+
+    #celebration img {
+        width: 80%;
+        max-width: 300px;
+        margin-top: 30px;
+        border-radius: 20px;
+    }
+
+    .graffiti {
+        position: absolute;
+        font-size: 1.5rem;
+        font-weight: 900;
+        color: #ffea00;
+        transform: rotate(-15deg);
+        opacity: 0.9;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>PREETI, WILL YOU BE MY VALENTINE? 💖</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">YES 💘</button>
+        <button id="noBtn">NO 😒</button>
+    </div>
+</div>
+
+<!-- Celebration screen -->
+<div id="celebration">
+    <h2>I KNEW YOU LOVE ME 💃🔥</h2>
+    <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Dancing GIF">
+</div>
+
+<script>
+    // Floating hearts generator
+    setInterval(() => {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerText = '💖';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = (20 + Math.random() * 20) + 'px';
+        heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 7000);
+    }, 300);
+
+    // NO button escape logic
+    const noBtn = document.getElementById('noBtn');
+
+    function moveNoButton() {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 100);
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+    }
+
+    noBtn.addEventListener('mouseover', moveNoButton);
+    noBtn.addEventListener('touchstart', moveNoButton);
+
+    // YES button click
+    document.getElementById('yesBtn').addEventListener('click', () => {
+        document.getElementById('celebration').style.display = 'block';
+
+        // graffiti everywhere
+        for (let i = 0; i < 20; i++) {
+            const g = document.createElement('div');
+            g.className = 'graffiti';
+            g.innerText = 'LOVE 💥';
+            g.style.left = Math.random() * 100 + 'vw';
+            g.style.top = Math.random() * 100 + 'vh';
+            g.style.transform = `rotate(${Math.random()*60 - 30}deg)`;
+            document.getElementById('celebration').appendChild(g);
+        }
+    });
+</script>
+
+</body>
+</html>
